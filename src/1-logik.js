@@ -4,7 +4,7 @@ const MAXLV=25,STEP=5,GROW=1.3;
 /* Bauteile, die beim Ausbauen Stück für Stück dazukommen */
 const PROPS={blume:'Blumenkübel',lampe:'Laterne',bank:'Sitzbank',schirm:'Sonnenschirm',stuhl:'Liegestuhl',schild:'Wegweiser',fahne:'Fahne',busch:'Strauch',
   feuer:'Feuerschale',kiste:'Getränkekisten',brett:'Surfbrett',grill:'Grill',rad:'Fahrrad',zwerg:'Gartenzwerg',tisch:'Picknicktisch',fass:'Holzfass',
-  ski:'Skier',baum:'Bäumchen',korb:'Mülleimer',boot:'Kanu',ring:'Schwimmring',anker:'Anker',kuh:'Kuh',katze:'Platzkatze'};
+  ski:'Skier',baum:'Bäumchen',korb:'Mülleimer',boot:'Kanu',ring:'Schwimmring',anker:'Anker',kuh:'Kuh',katze:'Platzkatze',schneemann:'Schneemann',schlitten:'Schlitten',holz:'Brennholz'};
 const GRADE=['','mit Blumen','mit Lichterkette','auf Silbersockel','auf Goldsockel'];
 /* t: w = Wasser und Sonne, i = drinnen, n = abends, d = immer */
 const ST=(n,k,o,t,p)=>({n,k,o:o||{},t,p:p.split(' ')});
@@ -27,15 +27,15 @@ const AREAS=[
   ST('Strandsauna','barrel',{},'i','fass lampe bank busch kiste blume feuer schild'),
   ST('Strandbar','bar',{wall:'#c98d56',icon:'glas'},'n','tisch schirm lampe fass stuhl feuer brett kiste'),
   ST('Leuchtturm','light',{},'n','anker bank fahne lampe boot busch schild katze')]},
- {name:'Alpental',sub:'Almen, Gipfel und klare Luft',cost:0,am:0,rm:0,st:[
+ {name:'Alpental',sub:'Schnee, Gipfel und klare Luft',cost:0,am:0,rm:0,st:[
   ST('Bergzelte','tents',{c:['#f25f5c','#f7b267','#70c1b3']},'d','feuer schild lampe bank baum fahne kiste zwerg'),
-  ST('Käserei','hut',{wall:'#e9c891',roof:'#7a4b2b',aw:'#f2c14e',icon:'kaese'},'i','kuh fass kiste blume bank kuh lampe schild'),
-  ST('Kletterwand','climb',{},'d','bank kiste schild baum fahne busch korb lampe'),
-  ST('Sommerrodelbahn','rodel',{},'w','schild bank baum fahne blume korb kiste lampe'),
-  ST('Hot Tubs','tubs',{},'n','lampe stuhl busch fass blume bank feuer schild'),
+  ST('Käserei','hut',{wall:'#e9c891',roof:'#7a4b2b',aw:'#f2c14e',icon:'kaese'},'i','fass kiste holz bank schneemann lampe schild schlitten'),
+  ST('Kletterwand','climb',{},'d','bank kiste schild baum fahne schneemann korb lampe'),
+  ST('Rodelbahn','rodel',{},'w','schlitten bank baum fahne schild korb kiste lampe'),
+  ST('Hot Tubs','tubs',{},'n','lampe stuhl holz fass feuer bank baum schild'),
   ST('Bergschule','hut',{wall:'#d8e2dc',roof:'#b23a48',aw:'#e56b6f',icon:'berg'},'i','ski ski bank schild rad fahne baum lampe'),
-  ST('Panoramahütte','hut',{wall:'#b97a45',roof:'#5c3a21',aw:'#c9e4ca',icon:'glas',big:1},'d','tisch schirm blume fass tisch lampe fahne katze'),
-  ST('Seilbahn','cable',{},'d','ski schild bank baum fahne lampe korb blume')]},
+  ST('Panoramahütte','hut',{wall:'#b97a45',roof:'#5c3a21',aw:'#c9e4ca',icon:'glas',big:1},'d','tisch feuer holz fass tisch lampe fahne katze'),
+  ST('Seilbahn','cable',{},'d','ski schild bank baum fahne lampe korb schneemann')]},
  {name:'Toskana',sub:'Zypressen, Wein und warme Nächte',cost:0,am:0,rm:0,st:[
   ST('Olivenhain-Plätze','campers',{c:['#fff8e7','#f6e7cb','#ffffff'],s:'#c8553d'},'d','baum stuhl tisch rad blume schirm lampe katze'),
   ST('Eisdiele','hut',{wall:'#ffe0e9',roof:'#e07a9b',aw:'#9ad1d4',icon:'eis'},'w','tisch schirm blume bank korb rad lampe fahne'),

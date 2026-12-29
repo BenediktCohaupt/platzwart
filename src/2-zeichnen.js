@@ -10,11 +10,11 @@ const lin=(p,w,c)=>{g.beginPath();for(let i=0;i<p.length;i+=2)i?g.lineTo(p[i],p[
 const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')'};
 const pick=a=>a[Math.random()*a.length|0];
 /* Bilder erst laden, wenn sie gebraucht werden. BV hochzählen, wenn sich Bilder ändern */
-const BV=2,IMG=new Map();let imgNew=0;
+const BV=3,IMG=new Map();let imgNew=0;
 function im(n){let i=IMG.get(n);if(!i){i=new Image();i.decoding='async';i.onload=()=>{i.ok=1;imgNew=1};i.onerror=()=>{i.bad=1;setTimeout(()=>{if(!i.ok){i.bad=0;i.src='img/'+n+'.webp?v='+BV+'r'}},4000)};i.src='img/'+n+'.webp?v='+BV;IMG.set(n,i)}return i.ok?i:null}
 /* Aussehen eines Angebots: drei Bilder für sechs Ausbaustufen */
 const lookOf=lv=>Math.min(2,Math.floor(Math.max(0,stageOf(lv)-1)/2));
 const bName=(a,i,lv)=>'b'+a+i+lookOf(lv);
 /* Höhe der Bauteile auf dem Platz */
-const PHT={schirm:42,lampe:32,fahne:31,brett:38,baum:38,schild:32,zwerg:29,feuer:30,ski:30,kuh:31,anker:29,katze:24,ring:23,korb:25,kiste:27,fass:26,grill:30,blume:25,busch:25,bank:24,stuhl:28,rad:25,tisch:26,boot:23};
-const BW=[104,120,138],BWX={b100:60,b200:96,b150:84}; // Breite der Gebäude je Aussehen
+const PHT={schirm:42,lampe:32,fahne:31,brett:38,baum:38,schild:32,zwerg:29,feuer:30,ski:30,kuh:31,anker:29,katze:24,ring:23,korb:25,kiste:27,fass:26,grill:30,blume:25,busch:25,bank:24,stuhl:28,rad:25,tisch:26,boot:21,schneemann:32,schlitten:22,holz:22};
+const BW=[104,118,132],BWX={b100:60,b200:96,b150:84}; // Breite der Gebäude je Aussehen

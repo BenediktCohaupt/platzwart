@@ -33,9 +33,11 @@ def f(n,faktor):
     im=putzen(lese(n)); a,b,c,d=rand(im); im=im[a:b,c:d]; schreib(n if n[0]!='v' else n,glatt(im,round((b-a)*faktor)))
 for p in sorted(glob.glob(R+'/*.png')):
     n=os.path.basename(p)[:-4]
-    if n[:2]=='w_' or n[0]=='h' and n[1].isdigit(): continue
+    if n in('tor','tor2','sonne','wolke1') or n[:2]=='w_' or n[0]=='h' and n[1].isdigit(): continue
     if n[:2]=='m_': im=lese(n); schreib(n,glatt(im,320)[:,:,:3],82); continue
     f(n,1.6 if n[0]=='b' and n[1].isdigit() else 1.5 if n[0]=='v' else 1.25)
+# Eingangstor ohne Bodenplatte
+_t=lese('tor')[:172,8:184]; _t=putzen(_t); a,b,c,d=rand(_t); schreib('tor',glatt(_t[a:b,c:d],round((b-a)*1.8)))
 # Laufstreifen: 8 Bilder mit gemeinsamem Ausschnitt
 for k,n in enumerate(['g0','g1','g2','g3','g4','g5','g6','g7','g8','dog']):
     B=[putzen(lese(f'w_{n}_{i}'),.03) for i in range(8)]; r=np.array([rand(b) for b in B]); a,b,c,d=r[:,0].min(),r[:,1].max(),r[:,2].min(),r[:,3].max()
@@ -48,3 +50,9 @@ for n,(x,y,r) in {'b300':(50,179,15),'b301':(270,178,16),'b302':(34,171,15)}.ite
     p=f'{Z}/{n}.webp'; im=cv2.imread(p,cv2.IMREAD_UNCHANGED); cv2.circle(im,(x,y),r,(60,40,43,255),-1,cv2.LINE_AA); cv2.circle(im,(x,y),r-3,(205,235,250,255),-1,cv2.LINE_AA)
     for k in range(6): cv2.circle(im,(round(x+np.cos(k*1.047)*r*.42),round(y+np.sin(k*1.047)*r*.42)),round(r*.26),(80,120,240,255),-1,cv2.LINE_AA)
     cv2.circle(im,(x,y),round(r*.24),(90,215,255,255),-1,cv2.LINE_AA); schreib(n,im)
+# Wassermasken für die Spiegelung (nur Waldsee und Nordsee)
+for a in (0,1):
+    im=cv2.imread(f'{Z}/h{a}.webp',cv2.IMREAD_UNCHANGED).astype(int); b,g,r,al=[im[:,:,k] for k in range(4)]; h=im.shape[0]
+    m=((b>r+38)&(b>=g-6)&(al>200)); m[:int(h*(.66 if a==0 else .53))]=False
+    m=cv2.morphologyEx(m.astype(np.uint8)*255,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8)); m=cv2.GaussianBlur(cv2.resize(m,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA),(0,0),1.2)
+    schreib(f'r{a}',np.dstack([np.full(m.shape+(3,),255,np.uint8),m]),70)
